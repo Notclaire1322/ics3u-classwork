@@ -1,0 +1,151 @@
+Heron’s Formula:
+import math
+
+
+
+
+def main():
+   area = triangle_area(3, 3, 3)
+   print(f"A triangle with sides 3, 3, 3 has an area of {area}")
+
+
+   area = triangle_area(3, 4, 5)
+   print(f"A triangle with sides 3, 4, 5 has an area of {area}")
+
+
+   area = triangle_area(7, 8, 9)
+   print(f"A triangle with sides 7, 8, 9 has an area of {area}")
+
+
+   area = triangle_area(5, 12, 13)
+   print(f"A triangle with sides 5, 12, 13 has an area of {area}")
+
+
+   area = triangle_area(10, 9, 11)
+   print(f"A triangle with sides 10, 9, 11 has an area of {area}")
+
+
+   area = triangle_area(8, 15, 17)
+   print(f"A triangle with sides 8, 15, 17 has an area of {area}")
+
+
+   area = triangle_area(9, 9, 9)
+   print(f"A triangle with sides 9, 9, 9 has an area of {area}")
+
+
+
+
+def triangle_area(a: int, b: int, c: int) -> float:
+   """Calculates a triangles area.
+
+
+   Args:
+       a: length of side a
+       b: length of side b
+       c: length of side c
+
+
+   Returns:
+       The area of the triangle
+   """
+   s = (a + b + c) / 2
+   area = math.sqrt(s * (s - a) * (s - b) * (s - c))
+   return area
+   # ^ after computing the area, "return" it
+
+
+if __name__ == "__main__":
+   main()
+
+
+
+
+
+
+   #1. Both output the same result
+   #2. Herons_formula has 18 lines while the other has 40 lines
+   #3.It was easier to fix the file with functions
+   #4. It was easier to add it in the file with functions
+
+Distance Formula
+def main():
+   # test the formula a bit
+   d1 = distance(-2, 1, 1, 5)
+   print(f"(-2,1) to (1,5) => {d1}")
+
+
+   d2 = distance(-2, -3, -4, 4)
+   print(f"(-2,-3) to (-4,4) => {d2}")
+
+
+   print(f"(2,-3) to (-1,-2) => {distance(2, -3, -1, -2)}")
+
+
+   print(f"(4,5) to (4,5) => {distance(4, 5, 4, 5)}" )
+
+
+import math
+def distance(x1,y1,x2,y2):
+   d=math.sqrt((x1-x2)**2+(y1-y2)**2)
+   return d
+
+
+
+
+if __name__ == "__main__":
+   main()
+
+Area Calculator
+import math
+def main():
+   print("1)circle")
+   print("2)rectangle")
+   print("3)square")
+   print("4)triangle")
+   choice=int(input("which shape?"))
+
+
+   if choice==1:
+       radius=float(input("radius? "))
+       result=area_circle(radius)
+       print(result)
+       return main()
+   elif choice==2:
+       width=float(input("width? "))
+       height=float(input("height? "))
+       result=area_rectangle(width, height)
+       print(result)
+       return main()
+   elif choice==3:
+       sides=float(input("side? "))
+       result=area_square(sides)
+       print(result)
+       return main()
+   elif choice==4:
+       base=float(input("base?"))
+       height=float(input("height? "))
+       result=area_triangle(base, height)
+       print(result)
+       return main()
+   else:
+       print("no")
+       return main()
+
+
+def area_circle(radius: float):
+   area=math.pi*radius**2
+   return area
+def area_rectangle(width: float, height: float):
+   area=width*height
+   return area
+def area_square(side:float):
+   area=side**2
+   return area
+def area_triangle(base:float, height:float):
+   area=base*height/2
+   return area
+
+
+if __name__=="__main__":
+   main()
+
